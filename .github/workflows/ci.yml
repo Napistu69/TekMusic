@@ -86,10 +86,10 @@ jobs:
           echo "TEKMUSIC_METADATA_JSON=$RUNNER_TEMP/tekmusic-metadata.json" >> "$GITHUB_ENV"
           echo "TEKMUSIC_METADATA_TARGET=x86_64-pc-windows-msvc" >> "$GITHUB_ENV"
       - run: cargo test --workspace --locked
+      - name: Install cargo-deny (native Windows binary)
+        uses: taiki-e/install-action@cargo-deny
       - name: cargo deny check licenses bans
-        uses: EmbarkStudios/cargo-deny-action@v2
-        with:
-          command: check licenses bans
+        run: cargo deny check licenses bans
       - name: Build the command-line tool
         run: cargo build --release -p tekmusic-cli --locked
       - name: Build installer (NSIS)
