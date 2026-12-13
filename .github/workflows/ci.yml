@@ -93,8 +93,7 @@ jobs:
       - name: Build the command-line tool
         run: cargo build --release -p tekmusic-cli --locked
       - name: Build installer (NSIS)
-        run: npx tauri build --bundles nsis
-        working-directory: ui
+        run: npx --prefix ui tauri build --bundles nsis
       - name: Installer, portable zip and checksums
         shell: pwsh
         run: |

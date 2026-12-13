@@ -121,7 +121,7 @@ libraries (`libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev liba
 cd ui && npm ci && npm run build && cd ..
 cargo test --workspace
 cargo build --release -p tekmusic-cli
-cd ui && npx tauri build --bundles nsis
+npx --prefix ui tauri build --bundles nsis
 ```
 
 `python3 scripts/license_audit.py` checks every dependency's licence and rewrites
