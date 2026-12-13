@@ -400,7 +400,7 @@ fn replaygain_scan_saves_to_database_only_until_write_is_asked() {
         assert!((r.gain.track_gain.unwrap() - (-18.0 - l)).abs() < 0.01, "RG 2.0 reference is -18 LUFS");
         assert!(r.gain.track_gain.is_some() && r.gain.album_gain.is_some(), "{r:?}");
     }
-    let a: Vec<_> = good.iter().filter(|r| r.path.contains("/A/")).collect();
+    let a: Vec<_> = good.iter().filter(|r| Path::new(&r.path).parent().and_then(|p| p.file_name()).and_then(|n| n.to_str()) == Some("A")).collect();
     assert_eq!(a.len(), 2);
     assert_eq!(a[0].gain.album_gain, a[1].gain.album_gain, "one album gain per album");
     assert_eq!(tekmusic_core::rgscan::save_to_library(&lib, &res).unwrap(), 3);
