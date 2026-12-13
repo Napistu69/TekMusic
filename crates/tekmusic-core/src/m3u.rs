@@ -41,11 +41,14 @@ pub fn parse(text: &str, base_dir: &Path) -> Vec<Entry> {
 }
 
 fn resolve(raw: &str, base: &Path) -> PathBuf {
-    let s = raw.strip_prefix("file:///").map(|r| if cfg!(windows) { r.to_string() } else { format!("/{r}") }).unwrap_or_else(|| raw.to_string());
+    let s = raw
+        .strip_prefix("file:///")
+        .map(|r| if is_windows_absolute(r) { r.to_string() } else { format!("/{r}") })
+        .unwrap_or_else(|| raw.to_string());
     let s = s.replace("%20", " ");
     let native: String = if cfg!(windows) { s.replace('/', "\\") } else { s.replace('\\', "/") };
     let p = PathBuf::from(&native);
-    let joined = if p.is_absolute() || is_windows_absolute(&s) { p } else { base.join(p) };
+    let joined = if p.is_absolute() || p.has_root() || is_windows_absolute(&s) { p } else { base.join(p) };
     normalize(&joined)
 }
 
@@ -250,6 +253,9 @@ mod tests {
         assert_eq!(e[0].duration_s, Some(13));
         assert_eq!(e[0].path, PathBuf::from("/pl/sub/song.mp3"));
         assert_eq!(e[1].path, PathBuf::from("/music/x.flac"));
+        let win_uri = parse("file:///C:/Music/One%20Song.flac\n", Path::new("/pl"));
+        assert_eq!(win_uri.len(), 1);
+        assert_eq!(win_uri[0].path, PathBuf::from(if cfg!(windows) { r"C:\Music\One Song.flac" } else { "C:/Music/One Song.flac" }));
         assert_eq!(relative_to(Path::new("/a/b/c.mp3"), Path::new("/a/d")).unwrap(), PathBuf::from("../b/c.mp3"));
     }
 }
