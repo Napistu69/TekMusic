@@ -796,8 +796,11 @@ impl AppState {
         let p = PathBuf::from(path);
         let bytes = std::fs::read(&p).map_err(|e| format!("{path}: {e}"))?;
         let text = String::from_utf8_lossy(&bytes);
-        let base = p.parent().unwrap_or(Path::new("."));
-        let entries = tekmusic_core::m3u::parse(&text, base);
+        let raw_base = p.parent().unwrap_or(Path::new("."));
+        let base = std::fs::canonicalize(raw_base)
+            .map(|c| tekmusic_core::paths::strip_windows_verbatim(&c))
+            .unwrap_or_else(|_| raw_base.to_path_buf());
+        let entries = tekmusic_core::m3u::parse(&text, &base);
         let lib = lock(&self.lib);
         let name = p.file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_else(|| "Imported".into());
         let id = lib.create_playlist(&name)?;
@@ -816,7 +819,10 @@ impl AppState {
     /// Writes a playlist as UTF-8 .m3u8 with paths relative to where the file is saved.
     pub fn export_m3u8(&self, id: i64, path: &str) -> CmdResult<usize> {
         let p = PathBuf::from(path);
-        let base = p.parent().unwrap_or(Path::new(".")).to_path_buf();
+        let raw_base = p.parent().unwrap_or(Path::new(".")).to_path_buf();
+        let base = std::fs::canonicalize(&raw_base)
+            .map(|c| tekmusic_core::paths::strip_windows_verbatim(&c))
+            .unwrap_or(raw_base);
         let items = lock(&self.lib).playlist_items(id)?;
         let tracks: Vec<TrackRow> = items.into_iter().filter_map(|i| i.track).collect();
         let files: Vec<PathBuf> = tracks.iter().map(|t| t.file()).collect();
