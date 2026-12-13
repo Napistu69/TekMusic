@@ -1,0 +1,30 @@
+[package]
+name = "tekaudio-core"
+description = "TekTribe audio engine: decode, gapless queue, ring buffer, resample, 10-band EQ, ReplayGain/EBU R128 loudness, output. No UI, no network. Shared by TekMusic and TekPod."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[features]
+default = ["output", "opus"]
+# Real sound-card output through cpal (WASAPI shared on Windows, ALSA on Linux, CoreAudio on macOS).
+output = ["dep:cpal"]
+# Opus through libopus (BSD-3-Clause, built from source by opusic-sys with CMake).
+opus = ["dep:symphonia-adapter-libopus"]
+# Built-in test clips for the self-check (adds ~0.7 MB).
+selftest = []
+
+[dependencies]
+symphonia = { version = "0.6.1", default-features = false, features = ["opt-simd", "all-codecs", "all-formats", "all-meta"] }
+symphonia-adapter-libopus = { version = "0.3.0", optional = true }
+rtrb = "0.4.1"
+rubato = "5.1.1"
+audioadapter-buffers = "5.2.0"
+ebur128 = "0.1.11"
+cpal = { version = "0.18.2", optional = true }
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+tempfile = "3.27.0"

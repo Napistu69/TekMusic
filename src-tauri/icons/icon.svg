@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- TekMusic: a gold-to-ember beamed note pair inside a dark glass rounded square. Same shapes as scripts/make_icon.py. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a0c08"/>
+      <stop offset="1" stop-color="#4a1f12"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#D9A441"/>
+      <stop offset="1" stop-color="#E5573B"/>
+    </linearGradient>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="200" fill="url(#bg)"/>
+  <rect x="36" y="36" width="952" height="952" rx="196" fill="none" stroke="#D9A441" stroke-opacity="0.35" stroke-width="8"/>
+  <path d="M76 120 L512 80 L948 120 L948 300 L512 265 L76 300 Z" fill="#ffffff" fill-opacity="0.06"/>
+  <polygon points="354,300 750,226 750,336 354,410" fill="url(#beam)"/>
+  <rect x="354" y="330" width="52" height="400" fill="#D9A441"/>
+  <rect x="698" y="260" width="52" height="410" fill="#E5573B"/>
+  <ellipse cx="318" cy="740" rx="112" ry="84" transform="rotate(-22 318 740)" fill="#D9A441"/>
+  <ellipse cx="662" cy="680" rx="112" ry="84" transform="rotate(-22 662 680)" fill="#E5573B"/>
+</svg>

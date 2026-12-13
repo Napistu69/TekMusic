@@ -1,0 +1,152 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  linux-check:
+    name: Linux tests and checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux libraries for Tauri and cpal, plus CMake for the Opus decoder (opusic-sys)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libasound2-dev cmake
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: npm ci
+        working-directory: ui
+      - run: npm test
+        working-directory: ui
+      - run: npm run build
+        working-directory: ui
+      - name: License audit (npm and cargo)
+        run: python scripts/license_audit.py
+      - name: Save target-filtered dependency list for the self-check
+        shell: bash
+        run: |
+          host="$(rustc -vV | sed -n 's/^host: //p')"
+          cargo metadata --format-version 1 --locked --filter-platform "$host" > "$RUNNER_TEMP/tekmusic-metadata.json"
+          echo "TEKMUSIC_METADATA_JSON=$RUNNER_TEMP/tekmusic-metadata.json" >> "$GITHUB_ENV"
+          echo "TEKMUSIC_METADATA_TARGET=$host" >> "$GITHUB_ENV"
+      - run: cargo test --workspace --locked
+      - name: cargo deny check licenses bans
+        uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check licenses bans
+      - name: tekmusic-cli diagnose
+        run: |
+          cargo build --release -p tekmusic-cli --locked
+          ./target/release/tekmusic-cli diagnose
+
+  windows-build:
+    name: Windows (tests, installer, portable zip)
+    needs: linux-check
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: CMake for the Opus decoder (opusic-sys)
+        uses: lukka/get-cmake@latest
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: npm ci
+        working-directory: ui
+      - run: npm test
+        working-directory: ui
+      - run: npm run build
+        working-directory: ui
+      - name: Target-filtered dependency list (x86_64-pc-windows-msvc) for the self-check
+        shell: bash
+        run: |
+          cargo metadata --format-version 1 --locked --filter-platform x86_64-pc-windows-msvc > "$RUNNER_TEMP/tekmusic-metadata.json"
+          echo "TEKMUSIC_METADATA_JSON=$RUNNER_TEMP/tekmusic-metadata.json" >> "$GITHUB_ENV"
+          echo "TEKMUSIC_METADATA_TARGET=x86_64-pc-windows-msvc" >> "$GITHUB_ENV"
+      - run: cargo test --workspace --locked
+      - name: cargo deny check licenses bans
+        uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check licenses bans
+      - name: Build the command-line tool
+        run: cargo build --release -p tekmusic-cli --locked
+      - name: Build installer (NSIS)
+        run: npx tauri build --bundles nsis
+        working-directory: ui
+      - name: Installer, portable zip and checksums
+        shell: pwsh
+        run: |
+          $v = (Get-Content ui/package.json | ConvertFrom-Json).version
+          if ("$env:GITHUB_REF_TYPE" -eq "tag" -and "$env:GITHUB_REF_NAME" -ne "v$v") { throw "Tag $env:GITHUB_REF_NAME does not match ui/package.json version $v" }
+          New-Item -ItemType Directory release | Out-Null
+          $setup = "TekMusic_${v}_x64-setup.exe"
+          $built = Get-ChildItem target/release/bundle/nsis -Filter *-setup.exe | Select-Object -First 1
+          if (-not $built) { throw "NSIS installer not found" }
+          Copy-Item $built.FullName "release/$setup"
+          $dir = "TekMusic-$v-windows-portable"
+          New-Item -ItemType Directory $dir | Out-Null
+          $exe = "target/release/TekMusic.exe"
+          if (-not (Test-Path $exe)) { $exe = "target/release/tekmusic-app.exe" }
+          if (-not (Test-Path $exe)) { throw "TekMusic.exe not found" }
+          Copy-Item $exe "$dir/TekMusic.exe"
+          Copy-Item target/release/tekmusic-cli.exe "$dir/tekmusic-cli.exe"
+          Copy-Item LICENSE, NOTICE, THIRD_PARTY_NOTICES.md, README.md, CHANGELOG.md $dir
+          # Portable mode: data lives in .\data beside the program.
+          New-Item -ItemType File "$dir/portable" | Out-Null
+          foreach ($f in @("TekMusic.exe", "tekmusic-cli.exe", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "README.md", "CHANGELOG.md", "portable")) { if (-not (Test-Path "$dir/$f")) { throw "portable folder is missing $f" } }
+          Compress-Archive -Path $dir -DestinationPath "release/$dir.zip"
+          Push-Location release
+          $lines = Get-ChildItem -File | Sort-Object Name | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.Name -Algorithm SHA256).Hash.ToLower(), $_.Name }
+          Set-Content -Path "TekMusic-$v-SHA256SUMS.txt" -Value $lines -Encoding ascii
+          Get-Content "TekMusic-$v-SHA256SUMS.txt"
+          Pop-Location
+          foreach ($f in @($setup, "$dir.zip", "TekMusic-$v-SHA256SUMS.txt")) { if (-not (Test-Path "release/$f")) { throw "missing release/$f" } }
+      - name: Self-check from the unzipped portable exe (TekMusic.exe --diagnose and tekmusic-cli.exe diagnose)
+        shell: pwsh
+        run: |
+          $v = (Get-Content ui/package.json | ConvertFrom-Json).version
+          Expand-Archive "release/TekMusic-$v-windows-portable.zip" -DestinationPath portable-check
+          $exe = Resolve-Path "portable-check/TekMusic-$v-windows-portable/TekMusic.exe"
+          $report = Join-Path $env:TEMP "tekmusic-diagnose.txt"
+          if (Test-Path $report) { Remove-Item $report }
+          $p = Start-Process -FilePath $exe -ArgumentList '--diagnose' -Wait -PassThru -NoNewWindow
+          if (-not (Test-Path $report)) { throw "no diagnose report at $report" }
+          Get-Content $report
+          if ($p.ExitCode -ne 0) { throw "TekMusic.exe --diagnose exited with $($p.ExitCode)" }
+          $cli = Resolve-Path "portable-check/TekMusic-$v-windows-portable/tekmusic-cli.exe"
+          & $cli diagnose
+          if ($LASTEXITCODE -ne 0) { throw "tekmusic-cli.exe diagnose exited with $LASTEXITCODE" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TekMusic-windows-installer
+          path: release/TekMusic_*_x64-setup.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TekMusic-windows-portable
+          path: release/TekMusic-*-windows-portable.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TekMusic-SHA256SUMS
+          path: release/TekMusic-*-SHA256SUMS.txt

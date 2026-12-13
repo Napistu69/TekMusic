@@ -1,0 +1,25 @@
+# Build output and caches (all rebuildable)
+node_modules/
+ui/node_modules/
+ui/dist/
+dist/
+target/
+src-tauri/target/
+src-tauri/gen/
+*.tsbuildinfo
+
+# Packaging scratch
+TekMusic-*-windows-portable/
+TekMusic-*-windows-portable.zip
+TekMusic-*-SHA256SUMS.txt
+release/
+portable-check/
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+__pycache__/
+*.pyc

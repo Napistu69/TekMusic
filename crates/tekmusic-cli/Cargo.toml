@@ -1,0 +1,22 @@
+[package]
+name = "tekmusic-cli"
+description = "TekMusic command line: scan, probe, search, render, replaygain, diagnose. Offline."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "tekmusic-cli"
+path = "src/main.rs"
+
+[dependencies]
+tekmusic-core = { path = "../tekmusic-core" }
+serde_json = "1"
+
+[build-dependencies]
+serde_json = "1"
+
+[dev-dependencies]
+tempfile = "3.27.0"
