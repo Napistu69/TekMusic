@@ -5,7 +5,7 @@ use std::process::ExitCode;
 
 use tekmusic_core::audio::{self, EqSettings, Source, EQ_PRESETS};
 use tekmusic_core::db::Library;
-use tekmusic_core::paths::DataPaths;
+use tekmusic_core::paths::{strip_windows_verbatim, DataPaths};
 use tekmusic_core::{diagnose, rgscan, scanner, tags};
 
 const LINKED: &str = include_str!(concat!(env!("OUT_DIR"), "/linked-crates.txt"));
@@ -86,6 +86,8 @@ fn cmd_scan(a: &Args) -> Result<(), String> {
         }
         for f in &a.pos {
             let p = std::fs::canonicalize(f).map_err(|e| format!("{f}: {e}"))?;
+            // Windows canonicalize returns `\\?\C:\...`; store the plain `C:\...` form.
+            let p = strip_windows_verbatim(&p);
             if !p.is_dir() {
                 return Err(format!("{f} is not a folder"));
             }

@@ -6,6 +6,25 @@
 
 use std::path::{Path, PathBuf};
 
+/// Removes the Windows "verbatim" prefix that `canonicalize` adds:
+/// `\\?\C:\Music` -> `C:\Music`, `\\?\UNC\server\share\Music` -> `\\server\share\Music`.
+/// Works on the text, so it behaves the same on every operating system (and in tests on Linux).
+/// Other paths are returned unchanged.
+pub fn strip_windows_verbatim(path: &Path) -> PathBuf {
+    let s = path.to_string_lossy();
+    if let Some(rest) = s.strip_prefix(r"\\?\") {
+        if rest.get(..4).is_some_and(|p| p.eq_ignore_ascii_case(r"UNC\")) {
+            return PathBuf::from(format!(r"\\{}", &rest[4..]));
+        }
+        // Only a drive path (`C:\...`) is safe to shorten; leave other verbatim forms alone.
+        let b = rest.as_bytes();
+        if b.len() >= 2 && b[0].is_ascii_alphabetic() && b[1] == b':' {
+            return PathBuf::from(rest);
+        }
+    }
+    path.to_path_buf()
+}
+
 #[derive(Debug, Clone, PartialEq, serde::Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct DataPaths {

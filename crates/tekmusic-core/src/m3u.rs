@@ -71,23 +71,79 @@ pub fn normalize(p: &Path) -> PathBuf {
     out
 }
 
-/// `target` relative to `base` (both absolute); None when they are on different drives.
+/// A path split into its root and its folder/file names, the same way on every operating system.
+struct Split {
+    /// "" (relative), "/" (Unix), "c:" (Windows drive, lower-cased) or "//server/share" (UNC, lower-cased).
+    root: String,
+    windows: bool,
+    parts: Vec<String>,
+}
+
+fn split(p: &Path) -> Split {
+    let plain = crate::paths::strip_windows_verbatim(p);
+    let s = plain.to_string_lossy().into_owned();
+    let b = s.as_bytes();
+    let drive = b.len() >= 2 && b[0].is_ascii_alphabetic() && b[1] == b':';
+    // Windows paths use `\` (or `/`) and start with a drive, `\\` or the verbatim prefix.
+    let windows = cfg!(windows) || drive || s.starts_with(r"\\");
+    let text = if windows { s.replace('\\', "/") } else { s };
+    let (root, rest) = if drive {
+        (text[..2].to_ascii_lowercase(), &text[2..])
+    } else if windows && text.starts_with("//") {
+        let body = text.trim_start_matches('/');
+        let mut it = body.splitn(3, '/');
+        let server = it.next().unwrap_or("");
+        let share = it.next().unwrap_or("");
+        let rest_start = text.len() - it.next().map(|r| r.len()).unwrap_or(0);
+        (format!("//{server}/{share}").to_ascii_lowercase(), &text[rest_start.min(text.len())..])
+    } else if text.starts_with('/') {
+        ("/".to_string(), text.as_str())
+    } else {
+        (String::new(), text.as_str())
+    };
+    let mut parts: Vec<String> = Vec::new();
+    for part in rest.split(if windows { '/' } else { std::path::MAIN_SEPARATOR }) {
+        match part {
+            "" | "." => {}
+            ".." => {
+                if parts.last().is_some_and(|l| l != "..") {
+                    parts.pop();
+                } else if root.is_empty() {
+                    parts.push("..".into());
+                }
+            }
+            other => parts.push(other.to_string()),
+        }
+    }
+    Split { root, windows, parts }
+}
+
+/// `target` relative to `base` (both absolute); None when they are on different drives or shares.
+/// Windows verbatim prefixes (`\\?\`) are ignored, so `\\?\C:\Music\a.flac` relative to
+/// `C:\Lists` is `../Music/a.flac`. The result always uses `/` separators.
 pub fn relative_to(target: &Path, base: &Path) -> Option<PathBuf> {
-    let (nt, nb) = (normalize(target), normalize(base));
-    let t: Vec<Component> = nt.components().collect();
-    let b: Vec<Component> = nb.components().collect();
-    if t.first() != b.first() {
+    let (t, b) = (split(target), split(base));
+    if t.root != b.root {
         return None;
     }
-    let common = t.iter().zip(&b).take_while(|(x, y)| x == y).count();
-    let mut out = PathBuf::new();
-    for _ in common..b.len() {
-        out.push("..");
+    // Windows compares names without caring about upper or lower case.
+    let same = |x: &String, y: &String| if t.windows { x.to_lowercase() == y.to_lowercase() } else { x == y };
+    let common = t.parts.iter().zip(&b.parts).take_while(|(x, y)| same(x, y)).count();
+    let mut out: Vec<String> = vec!["..".to_string(); b.parts.len() - common];
+    out.extend(t.parts[common..].iter().cloned());
+    if out.is_empty() {
+        out.push(".".to_string());
     }
-    for c in &t[common..] {
-        out.push(c.as_os_str());
-    }
-    Some(out)
+    Some(PathBuf::from(out.join("/")))
+}
+
+/// A path as written in an .m3u8 file: no Windows verbatim prefix, `/` separators.
+pub fn portable_text(p: &Path) -> String {
+    let plain = crate::paths::strip_windows_verbatim(p);
+    let s = plain.to_string_lossy().into_owned();
+    let b = s.as_bytes();
+    let drive = b.len() >= 2 && b[0].is_ascii_alphabetic() && b[1] == b':';
+    if cfg!(windows) || drive || s.starts_with(r"\\") { s.replace('\\', "/") } else { s }
 }
 
 pub struct WriteItem<'a> {
@@ -105,11 +161,14 @@ pub fn write(items: &[WriteItem], base_dir: &Path, relative: bool) -> String {
         let label = match (it.artist, it.title) {
             (Some(a), Some(t)) if !a.is_empty() => format!("{a} - {t}"),
             (_, Some(t)) => t.to_string(),
-            _ => it.path.file_stem().map(|x| x.to_string_lossy().to_string()).unwrap_or_default(),
+            _ => Path::new(&portable_text(it.path)).file_stem().map(|x| x.to_string_lossy().to_string()).unwrap_or_default(),
         };
         s.push_str(&format!("#EXTINF:{dur},{label}\n"));
-        let p = if relative { relative_to(it.path, base_dir).unwrap_or_else(|| it.path.to_path_buf()) } else { it.path.to_path_buf() };
-        s.push_str(&p.to_string_lossy());
+        let line = match if relative { relative_to(it.path, base_dir) } else { None } {
+            Some(rel) => rel.to_string_lossy().into_owned(),
+            None => portable_text(it.path),
+        };
+        s.push_str(&line);
         s.push('\n');
     }
     s
@@ -130,7 +189,7 @@ mod tests {
         ];
         let text = write(&items, base, true);
         assert!(text.starts_with("#EXTM3U\n#EXTINF:255,Björk - Hunter\n"));
-        assert!(text.contains(&format!("..{}Björk", std::path::MAIN_SEPARATOR)));
+        assert!(text.contains("../Björk/Homogenic/01 Hunter.flac"), "{text}");
         assert!(text.contains("#EXTINF:-1,local\nlocal.mp3"));
         let back = parse(&text, base);
         assert_eq!(back.len(), 2);
@@ -141,6 +200,46 @@ mod tests {
         assert_eq!(back[1].duration_s, None);
         let abs = write(&items, base, false);
         assert_eq!(parse(&abs, Path::new("/elsewhere"))[0].path, a);
+    }
+
+    #[test]
+    fn windows_verbatim_paths_give_clean_relative_forward_slash_entries() {
+        use crate::paths::strip_windows_verbatim;
+        // Stripping the verbatim prefix, on any operating system.
+        assert_eq!(strip_windows_verbatim(Path::new(r"\\?\C:\Music\Tribe\Album\3.flac")), PathBuf::from(r"C:\Music\Tribe\Album\3.flac"));
+        assert_eq!(strip_windows_verbatim(Path::new(r"\\?\UNC\nas\media\Music\a.flac")), PathBuf::from(r"\\nas\media\Music\a.flac"));
+        assert_eq!(strip_windows_verbatim(Path::new(r"C:\Music\a.flac")), PathBuf::from(r"C:\Music\a.flac"));
+        assert_eq!(strip_windows_verbatim(Path::new("/music/a.flac")), PathBuf::from("/music/a.flac"));
+        assert_eq!(strip_windows_verbatim(Path::new(r"\\?\Volume{1234}\a.flac")), PathBuf::from(r"\\?\Volume{1234}\a.flac"));
+
+        // The Windows bug: library paths stored as `\\?\C:\...`, export folder plain `C:\...`.
+        let target = Path::new(r"\\?\C:\Users\Tribe\Music\Tribe\Album\3.flac");
+        let base = Path::new(r"C:\Users\Tribe\Lists");
+        assert_eq!(relative_to(target, base).unwrap(), PathBuf::from("../Music/Tribe/Album/3.flac"));
+        // Both verbatim, mixed separators, and a lower-case drive letter.
+        assert_eq!(relative_to(Path::new(r"\\?\c:\Users\Tribe\Music/Tribe\Album\3.flac"), Path::new(r"\\?\C:\Users\Tribe\Lists")).unwrap(), PathBuf::from("../Music/Tribe/Album/3.flac"));
+        // UNC shares, verbatim or not.
+        assert_eq!(relative_to(Path::new(r"\\?\UNC\nas\media\Music\Tribe\3.flac"), Path::new(r"\\nas\media\Lists")).unwrap(), PathBuf::from("../Music/Tribe/3.flac"));
+        assert_eq!(relative_to(Path::new(r"\\nas\media\Music\3.flac"), Path::new(r"\\?\UNC\nas\media\Lists\Deep")).unwrap(), PathBuf::from("../../Music/3.flac"));
+        // Different drives or shares: no relative path.
+        assert!(relative_to(Path::new(r"\\?\D:\Music\3.flac"), base).is_none());
+        assert!(relative_to(Path::new(r"\\other\media\3.flac"), Path::new(r"\\nas\media\Lists")).is_none());
+        // A subfolder of the playlist folder.
+        assert_eq!(relative_to(Path::new(r"\\?\C:\Users\Tribe\Lists\Local\x.mp3"), base).unwrap(), PathBuf::from("Local/x.mp3"));
+
+        // Whole export: every entry is relative with `/`, never `\\?\\` or `\\`.
+        let t2 = PathBuf::from(r"\\?\UNC\nas\media\Music\b.flac");
+        let items = [
+            WriteItem { path: target, duration_ms: Some(1000), artist: Some("Tribe"), title: Some("Three") },
+            WriteItem { path: &t2, duration_ms: None, artist: None, title: None },
+        ];
+        let text = write(&items, base, true);
+        assert_eq!(text, "#EXTM3U\n#EXTINF:1,Tribe - Three\n../Music/Tribe/Album/3.flac\n#EXTINF:-1,b\n//nas/media/Music/b.flac\n");
+        let abs = write(&items[..1], base, false);
+        assert!(abs.ends_with("\nC:/Users/Tribe/Music/Tribe/Album/3.flac\n"), "{abs}");
+        // The relative entry reads back to the plain Windows path.
+        let back = parse(&text, base);
+        assert_eq!(back[0].raw, "../Music/Tribe/Album/3.flac");
     }
 
     #[test]

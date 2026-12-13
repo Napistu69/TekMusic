@@ -19,7 +19,7 @@ use tekmusic_core::audio::{EqSettings, Player, PlayerEvent, PlayerStatus, Source
 use tekmusic_core::db::{AlbumRow, AlbumSort, ArtistRow, FolderListing, Library, LibraryStats, PlaylistItem, PlaylistRow, RootRow, TrackRow, TrackSort};
 use tekmusic_core::diagnose::Report;
 use tekmusic_core::lrc::Lyrics;
-use tekmusic_core::paths::DataPaths;
+use tekmusic_core::paths::{strip_windows_verbatim, DataPaths};
 use tekmusic_core::queue::{Queue, QueueItem, Repeat};
 use tekmusic_core::rgscan::{self, RgResult};
 use tekmusic_core::scanner::{self, ScanReport};
@@ -307,6 +307,8 @@ impl AppState {
     }
     pub fn add_root(&self, path: &str) -> CmdResult<i64> {
         let p = std::fs::canonicalize(path).map_err(|e| format!("{path}: {e}"))?;
+        // Windows canonicalize returns `\\?\C:\...`; store and show the plain `C:\...` form.
+        let p = strip_windows_verbatim(&p);
         if !p.is_dir() {
             return Err(format!("{path} is not a folder"));
         }
