@@ -2,7 +2,7 @@
 
 All notable changes to TekMusic. Version numbers follow semantic versioning (major.minor.patch).
 
-## Unreleased (proposed 0.1.1)
+## 0.1.1 - 2026-12-15
 - option-ext (MPL-2.0) is replaced by an MIT version in patches/option-ext, and the licence audit counts only what is compiled into the app. Symphonia (MPL-2.0) still ships; README screenshot added.
 - Jungle theme accent changed to #55FF00 (was #005500); other Jungle colours unchanged.
 

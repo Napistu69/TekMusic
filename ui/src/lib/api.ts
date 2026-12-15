@@ -5,7 +5,7 @@ import type {
 } from "./types";
 
 export const isDesktop = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";
 export const LINKS = { github: "https://github.com/Napistu69/TekMusic", overseer: "https://overseer.ae" } as const;
 export const AUDIO_EXTS = ["flac", "mp3", "ogg", "oga", "opus", "wav", "aif", "aiff", "m4a", "mp4", "aac", "caf"];
 

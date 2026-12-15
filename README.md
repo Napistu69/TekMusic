@@ -42,15 +42,15 @@ Download a release from https://github.com/Napistu69/TekMusic/releases and pick 
 
 ### Windows Installer
 
-Run `TekMusic_0.1.0_x64-setup.exe` and follow the steps. It installs for your user only, and
+Run `TekMusic_0.1.1_x64-setup.exe` and follow the steps. It installs for your user only, and
 later versions install over it without breaking your shortcuts.
 
 ### Portable zip
 
-Unzip `TekMusic-0.1.0-windows-portable.zip` into any folder, for example on a USB stick, and start
+Unzip `TekMusic-0.1.1-windows-portable.zip` into any folder, for example on a USB stick, and start
 `TekMusic.exe`. Nothing is installed.
 
-`TekMusic-0.1.0-SHA256SUMS.txt` lists the checksums of both downloads so you can check them.
+`TekMusic-0.1.1-SHA256SUMS.txt` lists the checksums of both downloads so you can check them.
 
 TekMusic uses Microsoft's WebView2, which is already part of Windows 10 and 11. If it is missing,
 the installer offers to add it.
