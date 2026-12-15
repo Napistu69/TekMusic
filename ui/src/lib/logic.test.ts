@@ -10,7 +10,7 @@ describe("themes", () => {
     expect(THEMES.ember.label).toBe("Ember");
     expect(THEMES.jungle.label).toBe("Jungle");
     const j = THEMES.jungle.vars;
-    expect([j.text, j.accent, j.bg3, j.button]).toEqual(["#ffffff", "#005500", "#00aa00", "#00ff7f"]);
+    expect([j.text, j.accent, j.bg3, j.button]).toEqual(["#ffffff", "#55ff00", "#00aa00", "#00ff7f"]);
   });
   it("old names and junk fall back safely", () => {
     expect(themeKey("TekTribe Ember")).toBe("ember");
