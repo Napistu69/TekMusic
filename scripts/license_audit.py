@@ -106,6 +106,25 @@ def npm_packages():
     return out
 
 
+TREE_LINE = re.compile(r"^(\S+) v(\S+)")
+
+
+def shipped_closure(target, root_pkg):
+    """Crates compiled into the app for one target, as name@version (TekWave 0.2's method).
+
+    "cargo tree" resolves features the way the build does: build scripts, dev dependencies and proc-macros (with
+    everything below them) are left out. "cargo metadata" merged those, which wrongly counted Tauri's compile-time
+    HTML crates (cssparser, selectors, ...) and proc-macros as shipped."""
+    r = subprocess.run(["cargo", "tree", "--locked", "-p", root_pkg, "--target", target, "-e", "normal,no-proc-macro",
+                        "--prefix", "none", "--format", "{p}"], cwd=ROOT, check=True, capture_output=True, text=True)
+    out = set()
+    for line in r.stdout.splitlines():
+        m = TREE_LINE.match(line.strip())
+        if m:
+            out.add(m.group(1) + "@" + m.group(2))
+    return out
+
+
 def cargo_packages():
     def run(extra):
         r = subprocess.run(["cargo", "metadata", "--format-version", "1", "--locked", *extra], cwd=ROOT, check=True, capture_output=True)
@@ -114,20 +133,8 @@ def cargo_packages():
     allm = run([])
     shipped = set()
     for target in ["x86_64-pc-windows-msvc", "x86_64-unknown-linux-gnu", "aarch64-apple-darwin"]:
-        m = run(["--filter-platform", target])
-        nodes = {n["id"]: n for n in m["resolve"]["nodes"]}
-        pk = {p["id"]: p for p in m["packages"]}
-        stack, seen = [p["id"] for p in m["packages"] if p["name"] in ROOT_PKGS and not p.get("source")], set()
-        while stack:
-            i = stack.pop()
-            if i in seen:
-                continue
-            seen.add(i)
-            for d in nodes[i]["deps"]:
-                if any(k["kind"] is None for k in d["dep_kinds"]):
-                    stack.append(d["pkg"])
-        for i in seen:
-            shipped.add(pk[i]["name"] + "@" + pk[i]["version"])
+        for rp in ROOT_PKGS:
+            shipped |= shipped_closure(target, rp)
     out = []
     for p in allm["packages"]:
         if p["name"] in OURS and not p.get("source"):

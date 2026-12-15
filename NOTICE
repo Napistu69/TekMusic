@@ -38,9 +38,10 @@ is available from crates.io and the linked repositories:
   symphonia-codec-vorbis, symphonia-format-caf, symphonia-format-isomp4,
   symphonia-format-mkv, symphonia-format-ogg, symphonia-format-riff (0.6.1)
   https://github.com/pdeljanov/Symphonia
-- cssparser 0.38.0, cssparser-macros 0.7.1, selectors 0.41.0, dtoa-short 0.3.5
-  (part of Tauri's webview layer) https://github.com/servo/rust-cssparser
-  https://github.com/servo/stylo
-- option-ext 0.2.0 (used by the dirs crate) https://github.com/soc/option-ext
 
 The full MPL-2.0 text: https://mozilla.org/MPL/2.0/
+
+option-ext (MPL-2.0, pulled in by Tauri) is replaced by TekMusic's own MIT version in
+patches/option-ext (as in TekWave 0.2). cssparser, cssparser-macros, selectors and
+dtoa-short (MPL-2.0) run only while compiling and are not part of the app. Symphonia is
+now the only MPL-2.0 code that ships in TekMusic.

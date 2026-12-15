@@ -21,7 +21,7 @@ The MPL-2.0 crates are used unchanged; see NOTICE for their source links.
 | react-dom | 19.3.1 | MIT |
 | scheduler | 0.28.0 | MIT |
 
-## Rust (compiled into TekMusic.exe or tekmusic-cli on Windows, macOS or Linux): 410 packages
+## Rust (compiled into TekMusic.exe or tekmusic-cli on Windows, macOS or Linux): 328 packages
 
 | Package | Version | Licence |
 |---|---|---|
@@ -39,10 +39,8 @@ The MPL-2.0 crates are used unchanged; see NOTICE for their source links.
 | async-io | 2.6.0 | Apache-2.0 OR MIT |
 | async-lock | 3.5.0 | Apache-2.0 OR MIT |
 | async-process | 2.6.0 | Apache-2.0 OR MIT |
-| async-recursion | 1.2.0 | MIT OR Apache-2.0 |
 | async-signal | 0.2.15 | Apache-2.0 OR MIT |
 | async-task | 4.8.0 | Apache-2.0 OR MIT |
-| async-trait | 0.1.92 | MIT OR Apache-2.0 |
 | atk | 0.19.0 | MIT |
 | atk-sys | 0.19.0 | MIT |
 | atomic-waker | 1.1.2 | Apache-2.0 OR MIT |
@@ -50,14 +48,10 @@ The MPL-2.0 crates are used unchanged; see NOTICE for their source links.
 | audioadapter | 5.0.0 | MIT OR Apache-2.0 |
 | audioadapter-buffers | 5.2.0 | MIT OR Apache-2.0 |
 | audioadapter-sample | 5.2.0 | MIT OR Apache-2.0 |
-| base64 | 0.21.7 | MIT OR Apache-2.0 |
 | base64 | 0.23.1 | MIT OR Apache-2.0 |
-| bit-set | 0.11.1 | Apache-2.0 OR MIT |
-| bit-vec | 0.10.2 | Apache-2.0 OR MIT |
 | bitflags | 1.3.2 | MIT/Apache-2.0 |
 | bitflags | 2.13.2 | MIT OR Apache-2.0 |
 | blake3 | 1.8.9 | CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception |
-| block-buffer | 0.12.2 | MIT OR Apache-2.0 |
 | block2 | 0.6.2 | MIT |
 | blocking | 1.7.0 | Apache-2.0 OR MIT |
 | brotli | 9.1.5 | BSD-3-Clause AND MIT |
@@ -68,13 +62,9 @@ The MPL-2.0 crates are used unchanged; see NOTICE for their source links.
 | bytes | 1.12.2 | MIT |
 | cairo-rs | 0.22.11 | MIT |
 | cairo-sys-rs | 0.22.9 | MIT |
-| camino | 1.2.6 | MIT OR Apache-2.0 |
-| cargo-platform | 0.3.3 | MIT OR Apache-2.0 |
-| cargo_metadata | 0.23.1 | MIT |
 | cfb | 0.14.0 | MIT |
 | cfg-if | 1.0.5 | MIT OR Apache-2.0 |
 | concurrent-queue | 2.5.0 | Apache-2.0 OR MIT |
-| const-oid | 0.10.3 | Apache-2.0 OR MIT |
 | constant_time_eq | 0.6.2 | CC0-1.0 OR MIT-0 OR Apache-2.0 |
 | cookie | 0.18.4 | MIT OR Apache-2.0 |
 | core-foundation | 0.10.1 | MIT OR Apache-2.0 |
@@ -89,39 +79,23 @@ The MPL-2.0 crates are used unchanged; see NOTICE for their source links.
 | crossbeam-deque | 0.8.8 | MIT OR Apache-2.0 |
 | crossbeam-epoch | 0.9.21 | MIT OR Apache-2.0 |
 | crossbeam-utils | 0.8.23 | MIT OR Apache-2.0 |
-| crypto-common | 0.2.2 | MIT OR Apache-2.0 |
-| cssparser | 0.38.0 | MPL-2.0 |
-| cssparser-macros | 0.7.1 | MPL-2.0 |
 | ctor | 1.0.14 | Apache-2.0 OR MIT |
-| darling | 0.24.1 | MIT |
-| darling_core | 0.24.1 | MIT |
-| darling_macro | 0.24.1 | MIT |
 | dasp_frame | 0.11.0 | MIT OR Apache-2.0 |
 | dasp_sample | 0.11.0 | MIT OR Apache-2.0 |
 | data-encoding | 2.11.1 | MIT |
 | dbus | 0.9.12 | Apache-2.0/MIT |
 | deranged | 0.5.9 | MIT OR Apache-2.0 |
-| derive_more | 2.1.1 | MIT |
-| derive_more-impl | 2.1.1 | MIT |
-| digest | 0.11.3 | MIT OR Apache-2.0 |
 | dirs | 7.0.0 | MIT OR Apache-2.0 |
 | dirs-sys | 0.5.0 | MIT OR Apache-2.0 |
 | dispatch2 | 0.3.1 | Zlib OR Apache-2.0 OR MIT |
-| displaydoc | 0.2.7 | MIT OR Apache-2.0 |
 | dlopen2 | 0.8.2 | MIT |
-| dlopen2_derive | 0.4.3 | MIT |
-| dom_query | 0.30.0 | MIT |
 | dpi | 0.1.2 | Apache-2.0 AND MIT |
-| dtoa | 1.0.11 | MIT OR Apache-2.0 |
-| dtoa-short | 0.3.5 | MPL-2.0 |
 | dunce | 1.0.5 | CC0-1.0 OR MIT-0 OR Apache-2.0 |
-| dyn-clone | 1.0.20 | MIT OR Apache-2.0 |
 | ebur128 | 0.1.11 | MIT |
 | either | 1.19.0 | MIT OR Apache-2.0 |
 | embed_plist | 1.2.2 | MIT OR Apache-2.0 |
 | endi | 1.1.1 | MIT |
 | enumflags2 | 0.7.12 | MIT OR Apache-2.0 |
-| enumflags2_derive | 0.7.12 | MIT OR Apache-2.0 |
 | equivalent | 1.0.3 | Apache-2.0 OR MIT |
 | erased-serde | 0.4.11 | MIT OR Apache-2.0 |
 | errno | 0.3.15 | MIT OR Apache-2.0 |
@@ -137,7 +111,6 @@ The MPL-2.0 crates are used unchanged; see NOTICE for their source links.
 | fnv | 1.0.7 | Apache-2.0 / MIT |
 | foldhash | 0.2.0 | Zlib |
 | foreign-types | 0.5.0 | MIT/Apache-2.0 |
-| foreign-types-macros | 0.2.4 | MIT/Apache-2.0 |
 | foreign-types-shared | 0.3.1 | MIT/Apache-2.0 |
 | form_urlencoded | 1.2.3 | MIT OR Apache-2.0 |
 | futures-channel | 0.3.34 | MIT OR Apache-2.0 |
@@ -145,8 +118,6 @@ The MPL-2.0 crates are used unchanged; see NOTICE for their source links.
 | futures-executor | 0.3.34 | MIT OR Apache-2.0 |
 | futures-io | 0.3.34 | MIT OR Apache-2.0 |
 | futures-lite | 2.7.0 | Apache-2.0 OR MIT |
-| futures-macro | 0.3.34 | MIT OR Apache-2.0 |
-| futures-sink | 0.3.34 | MIT OR Apache-2.0 |
 | futures-task | 0.3.34 | MIT OR Apache-2.0 |
 | futures-util | 0.3.34 | MIT OR Apache-2.0 |
 | gdk | 0.19.0 | MIT |
@@ -161,22 +132,15 @@ The MPL-2.0 crates are used unchanged; see NOTICE for their source links.
 | gio | 0.22.11 | MIT |
 | gio-sys | 0.22.11 | MIT |
 | glib | 0.22.11 | MIT |
-| glib-macros | 0.22.11 | MIT |
 | glib-sys | 0.22.11 | MIT |
 | glob | 0.3.4 | MIT OR Apache-2.0 |
 | gobject-sys | 0.22.9 | MIT |
 | gtk | 0.19.0 | MIT |
 | gtk-sys | 0.19.0 | MIT |
-| gtk3-macros | 0.19.0 | MIT |
-| hashbrown | 0.12.3 | MIT OR Apache-2.0 |
 | hashbrown | 0.17.2 | MIT OR Apache-2.0 |
 | hashlink | 0.12.3 | MIT OR Apache-2.0 |
-| heck | 0.5.0 | MIT OR Apache-2.0 |
 | hex | 0.4.3 | MIT OR Apache-2.0 |
-| html5ever | 0.40.1 | MIT OR Apache-2.0 |
 | http | 1.6.0 | MIT OR Apache-2.0 |
-| hybrid-array | 0.4.16 | MIT OR Apache-2.0 |
-| ico | 0.6.0 | MIT |
 | icu_collections | 2.4.0 | Unicode-3.0 |
 | icu_locale_core | 2.4.0 | Unicode-3.0 |
 | icu_normalizer | 2.4.0 | Unicode-3.0 |
@@ -184,12 +148,10 @@ The MPL-2.0 crates are used unchanged; see NOTICE for their source links.
 | icu_properties | 2.4.0 | Unicode-3.0 |
 | icu_properties_data | 2.4.0 | Unicode-3.0 |
 | icu_provider | 2.4.0 | Unicode-3.0 |
-| ident_case | 1.0.1 | MIT/Apache-2.0 |
 | idna | 1.1.0 | MIT OR Apache-2.0 |
 | idna_adapter | 1.2.2 | Apache-2.0 OR MIT |
 | image | 0.25.10 | MIT OR Apache-2.0 |
 | image-webp | 0.2.5 | MIT OR Apache-2.0 |
-| indexmap | 1.9.3 | Apache-2.0 OR MIT |
 | indexmap | 2.15.0 | Apache-2.0 OR MIT |
 | infer | 0.22.0 | MIT |
 | is-docker | 0.2.0 | MIT |
@@ -211,10 +173,8 @@ The MPL-2.0 crates are used unchanged; see NOTICE for their source links.
 | litemap | 0.8.3 | Unicode-3.0 |
 | lock_api | 0.4.14 | MIT OR Apache-2.0 |
 | lofty | 0.26.0 | MIT OR Apache-2.0 |
-| lofty_attr | 0.14.0 | MIT OR Apache-2.0 |
 | log | 0.4.35 | MIT OR Apache-2.0 |
 | mach2 | 0.6.0 | BSD-2-Clause OR MIT OR Apache-2.0 |
-| markup5ever | 0.40.0 | MIT OR Apache-2.0 |
 | memchr | 2.8.4 | Unlicense OR MIT |
 | memoffset | 0.9.1 | MIT |
 | mime | 0.3.18 | MIT OR Apache-2.0 |
@@ -223,7 +183,6 @@ The MPL-2.0 crates are used unchanged; see NOTICE for their source links.
 | mio | 1.2.6 | MIT |
 | moxcms | 0.8.2 | BSD-3-Clause OR Apache-2.0 |
 | muda | 0.22.2 | Apache-2.0 OR MIT |
-| new_debug_unreachable | 1.0.6 | MIT |
 | num-complex | 0.4.6 | MIT OR Apache-2.0 |
 | num-conv | 0.2.2 | MIT OR Apache-2.0 |
 | num-integer | 0.1.47 | MIT OR Apache-2.0 |
@@ -238,14 +197,13 @@ The MPL-2.0 crates are used unchanged; see NOTICE for their source links.
 | objc2-encode | 4.1.0 | MIT |
 | objc2-exception-helper | 0.1.1 | Zlib OR Apache-2.0 OR MIT |
 | objc2-foundation | 0.3.2 | MIT |
-| objc2-io-surface | 0.3.2 | Zlib OR Apache-2.0 OR MIT |
 | objc2-quartz-core | 0.3.2 | Zlib OR Apache-2.0 OR MIT |
 | objc2-uniform-type-identifiers | 0.3.2 | Zlib OR Apache-2.0 OR MIT |
 | objc2-web-kit | 0.3.2 | Zlib OR Apache-2.0 OR MIT |
 | ogg_pager | 0.8.0 | MIT OR Apache-2.0 |
 | once_cell | 1.21.4 | MIT OR Apache-2.0 |
 | open | 5.4.5 | MIT |
-| option-ext | 0.2.0 | MPL-2.0 |
+| option-ext | 0.2.0 | MIT |
 | opusic-sys | 0.7.9 | BSD-3-Clause |
 | ordered-stream | 0.2.0 | MIT OR Apache-2.0 |
 | pango | 0.22.9 | MIT |
@@ -253,11 +211,8 @@ The MPL-2.0 crates are used unchanged; see NOTICE for their source links.
 | parking | 2.2.1 | Apache-2.0 OR MIT |
 | parking_lot | 0.12.5 | MIT OR Apache-2.0 |
 | parking_lot_core | 0.9.12 | MIT OR Apache-2.0 |
-| paste | 1.0.15 | MIT OR Apache-2.0 |
 | percent-encoding | 2.3.2 | MIT OR Apache-2.0 |
 | phf | 0.14.0 | MIT |
-| phf_generator | 0.14.0 | MIT |
-| phf_macros | 0.14.0 | MIT |
 | phf_shared | 0.14.0 | MIT |
 | pin-project-lite | 0.2.19 | Apache-2.0 OR MIT |
 | piper | 0.2.5 | MIT OR Apache-2.0 |
@@ -266,9 +221,7 @@ The MPL-2.0 crates are used unchanged; see NOTICE for their source links.
 | polling | 3.12.0 | Apache-2.0 OR MIT |
 | potential_utf | 0.1.6 | Unicode-3.0 |
 | powerfmt | 0.2.1 | MIT OR Apache-2.0 |
-| precomputed-hash | 0.1.1 | MIT |
 | primal-check | 0.3.4 | MIT OR Apache-2.0 |
-| proc-macro-crate | 3.5.0 | MIT OR Apache-2.0 |
 | proc-macro2 | 1.0.107 | MIT OR Apache-2.0 |
 | pxfm | 0.2.1 | BSD-3-Clause OR Apache-2.0 |
 | quick-error | 2.0.1 | MIT/Apache-2.0 |
@@ -286,29 +239,18 @@ The MPL-2.0 crates are used unchanged; see NOTICE for their source links.
 | rtrb | 0.4.1 | MIT OR Apache-2.0 |
 | rubato | 5.1.1 | MIT OR Apache-2.0 |
 | rusqlite | 0.44.0 | MIT |
-| rustc-hash | 2.1.4 | Apache-2.0 OR MIT |
 | rustfft | 6.4.1 | MIT OR Apache-2.0 |
 | rustix | 1.1.6 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT |
 | same-file | 1.0.6 | Unlicense/MIT |
-| schemars | 0.8.22 | MIT |
-| schemars_derive | 0.8.22 | MIT |
 | scopeguard | 1.2.0 | MIT OR Apache-2.0 |
-| selectors | 0.41.0 | MPL-2.0 |
 | semver | 1.0.28 | MIT OR Apache-2.0 |
 | serde | 1.0.230 | MIT OR Apache-2.0 |
 | serde-untagged | 0.1.9 | MIT OR Apache-2.0 |
 | serde_core | 1.0.230 | MIT OR Apache-2.0 |
-| serde_derive | 1.0.230 | MIT OR Apache-2.0 |
-| serde_derive_internals | 0.29.1 | MIT OR Apache-2.0 |
 | serde_json | 1.0.157 | MIT OR Apache-2.0 |
-| serde_repr | 0.1.21 | MIT OR Apache-2.0 |
 | serde_spanned | 1.1.3 | MIT OR Apache-2.0 |
 | serde_with | 3.25.0 | MIT OR Apache-2.0 |
-| serde_with_macros | 3.25.0 | MIT OR Apache-2.0 |
 | serialize-to-javascript | 0.1.2 | MIT OR Apache-2.0 |
-| serialize-to-javascript-impl | 0.1.2 | MIT OR Apache-2.0 |
-| servo_arc | 0.5.0 | MIT OR Apache-2.0 |
-| sha2 | 0.11.3 | MIT OR Apache-2.0 |
 | signal-hook-registry | 1.4.9 | MIT OR Apache-2.0 |
 | simd-adler32 | 0.3.10 | MIT |
 | siphasher | 1.0.5 | MIT OR Apache-2.0 |
@@ -320,9 +262,6 @@ The MPL-2.0 crates are used unchanged; see NOTICE for their source links.
 | souvlaki | 0.9.3 | MIT |
 | stable_deref_trait | 1.2.1 | MIT OR Apache-2.0 |
 | strength_reduce | 0.2.4 | MIT OR Apache-2.0 |
-| string_cache | 0.11.0 | MIT OR Apache-2.0 |
-| strsim | 0.11.1 | MIT |
-| swift-rs | 1.0.9 | MIT OR Apache-2.0 |
 | symphonia | 0.6.1 | MPL-2.0 |
 | symphonia-adapter-libopus | 0.3.0 | MIT OR Apache-2.0 |
 | symphonia-bundle-flac | 0.6.1 | MPL-2.0 |
@@ -340,13 +279,9 @@ The MPL-2.0 crates are used unchanged; see NOTICE for their source links.
 | symphonia-format-ogg | 0.6.1 | MPL-2.0 |
 | symphonia-format-riff | 0.6.1 | MPL-2.0 |
 | symphonia-metadata | 0.6.1 | MPL-2.0 |
-| syn | 2.0.119 | MIT OR Apache-2.0 |
 | syn | 3.0.10 | MIT OR Apache-2.0 |
-| synstructure | 0.14.0 | MIT |
 | tao | 0.38.0 | Apache-2.0 |
 | tauri | 2.13.1 | Apache-2.0 OR MIT |
-| tauri-codegen | 2.8.1 | Apache-2.0 OR MIT |
-| tauri-macros | 2.8.1 | Apache-2.0 OR MIT |
 | tauri-plugin-dialog | 2.9.0 | Apache-2.0 OR MIT |
 | tauri-plugin-fs | 2.8.0 | Apache-2.0 OR MIT |
 | tauri-plugin-opener | 2.7.3 | Apache-2.0 OR MIT |
@@ -355,27 +290,21 @@ The MPL-2.0 crates are used unchanged; see NOTICE for their source links.
 | tauri-runtime-wry | 2.14.0 | Apache-2.0 OR MIT |
 | tauri-utils | 2.11.1 | Apache-2.0 OR MIT |
 | tempfile | 3.27.0 | MIT OR Apache-2.0 |
-| tendril | 0.5.1 | MIT OR Apache-2.0 |
 | thiserror | 2.0.21 | MIT OR Apache-2.0 |
-| thiserror-impl | 2.0.21 | MIT OR Apache-2.0 |
 | time | 0.3.55 | MIT OR Apache-2.0 |
 | time-core | 0.1.9 | MIT OR Apache-2.0 |
-| time-macros | 0.2.32 | MIT OR Apache-2.0 |
 | tinystr | 0.8.5 | Unicode-3.0 |
 | tinyvec | 1.13.3 | Zlib OR Apache-2.0 OR MIT |
 | tokio | 1.54.2 | MIT |
 | toml | 1.2.3+spec-1.1.0 | MIT OR Apache-2.0 |
 | toml_datetime | 1.1.3+spec-1.1.0 | MIT OR Apache-2.0 |
-| toml_edit | 0.25.21+spec-1.1.0 | MIT OR Apache-2.0 |
 | toml_parser | 1.1.7+spec-1.1.0 | MIT OR Apache-2.0 |
 | toml_writer | 1.2.0+spec-1.1.0 | MIT OR Apache-2.0 |
 | tracing | 0.1.44 | MIT |
-| tracing-attributes | 0.1.32 | MIT |
 | tracing-core | 0.1.37 | MIT |
 | transpose | 0.2.3 | MIT OR Apache-2.0 |
 | tray-icon | 0.27.0 | MIT OR Apache-2.0 |
 | typeid | 1.0.3 | MIT OR Apache-2.0 |
-| typenum | 1.20.1 | MIT OR Apache-2.0 |
 | unicode-ident | 1.0.27 | (MIT OR Apache-2.0) AND Unicode-3.0 |
 | unicode-normalization | 0.1.26 | (MIT OR Apache-2.0) AND Unicode-3.0 |
 | unicode-segmentation | 1.14.0 | MIT OR Apache-2.0 |
@@ -384,14 +313,11 @@ The MPL-2.0 crates are used unchanged; see NOTICE for their source links.
 | utf8_iter | 1.1.0 | Apache-2.0 OR MIT |
 | utf_types | 1.0.0 | Apache-2.0 OR MIT |
 | uuid | 1.29.3 | Apache-2.0 OR MIT |
-| visibility | 0.1.1 | Zlib OR MIT OR Apache-2.0 |
 | walkdir | 2.5.1 | Unlicense/MIT |
 | web-time | 1.1.0 | MIT OR Apache-2.0 |
-| web_atoms | 0.3.0 | MIT OR Apache-2.0 |
 | webkit2gtk | 3.1.0 | MIT |
 | webkit2gtk-sys | 3.1.0 | MIT |
 | webview2-com | 0.39.1 | MIT |
-| webview2-com-macros | 0.8.1 | MIT |
 | webview2-com-sys | 0.39.1 | MIT |
 | winapi-util | 0.1.11 | Unlicense OR MIT |
 | window-vibrancy | 0.8.1 | Apache-2.0 OR MIT |
@@ -400,8 +326,6 @@ The MPL-2.0 crates are used unchanged; see NOTICE for their source links.
 | windows-collections | 0.3.2 | MIT OR Apache-2.0 |
 | windows-core | 0.62.2 | MIT OR Apache-2.0 |
 | windows-future | 0.3.2 | MIT OR Apache-2.0 |
-| windows-implement | 0.60.2 | MIT OR Apache-2.0 |
-| windows-interface | 0.59.3 | MIT OR Apache-2.0 |
 | windows-link | 0.2.1 | MIT OR Apache-2.0 |
 | windows-numerics | 0.3.1 | MIT OR Apache-2.0 |
 | windows-result | 0.4.1 | MIT OR Apache-2.0 |
@@ -418,20 +342,14 @@ The MPL-2.0 crates are used unchanged; see NOTICE for their source links.
 | x11 | 2.21.0 | MIT |
 | x11-dl | 2.21.0 | MIT |
 | yoke | 0.8.4 | Unicode-3.0 |
-| yoke-derive | 0.8.4 | Unicode-3.0 |
 | zbus | 5.19.0 | MIT |
-| zbus_macros | 5.19.0 | MIT |
 | zbus_names | 4.3.5 | MIT |
 | zcheapstr | 1.4.0 | MIT |
 | zerofrom | 0.1.8 | Unicode-3.0 |
-| zerofrom-derive | 0.1.8 | Unicode-3.0 |
 | zerotrie | 0.2.5 | Unicode-3.0 |
 | zerovec | 0.11.9 | Unicode-3.0 |
-| zerovec-derive | 0.11.7 | Unicode-3.0 |
-| zlib-rs | 0.6.9 | Zlib |
 | zmij | 1.0.23 | MIT |
 | zune-core | 0.5.4 | MIT OR Apache-2.0 OR Zlib |
 | zune-jpeg | 0.5.15 | MIT OR Apache-2.0 OR Zlib |
 | zvariant | 5.15.1 | MIT |
-| zvariant_derive | 5.15.1 | MIT |
 | zvariant_utils | 4.2.0 | MIT |

@@ -7,6 +7,9 @@ files already on your computer, keeps them organised, and never connects to the 
 - Source code and releases: https://github.com/Napistu69/TekMusic
 - Licence: MIT (see [LICENSE](LICENSE))
 
+
+![TekMusic in the Ember theme, on a Windows PC](docs/screenshots/tekmusic-ember.png)
+
 ## What it does
 
 - **Plays** FLAC, ALAC, WAV, AIFF, MP3, AAC (M4A), Ogg Vorbis and Opus.
