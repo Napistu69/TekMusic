@@ -45,3 +45,10 @@ option-ext (MPL-2.0, pulled in by Tauri) is replaced by TekMusic's own MIT versi
 patches/option-ext (as in TekWave 0.2). cssparser, cssparser-macros, selectors and
 dtoa-short (MPL-2.0) run only while compiling and are not part of the app. Symphonia is
 now the only MPL-2.0 code that ships in TekMusic.
+
+Licence exception (recorded Dec 17, 2026)
+-----------------------------------------
+Napištu decided on Dec 17, 2026 that TekMusic may keep shipping unmodified
+Symphonia under MPL-2.0. This is an exception for TekMusic only. TekMusic's own
+code stays MIT. Other tools still follow the rule that MPL-2.0 code does not ship
+in the app.
